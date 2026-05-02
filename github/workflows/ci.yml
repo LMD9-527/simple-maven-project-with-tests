@@ -4,10 +4,10 @@ name: First CI Pipeline Project - Simple Maven
 
 on:
     push:
-        branches: [ feature-colin, main ]
+        branches: [ master, main ]
 
     pull_request:
-        branches: [ main ]
+        branches: [ main, master, feature-lmd9-lmd9 ]
 
 jobs:
     build-job:
@@ -15,9 +15,11 @@ jobs:
 
         steps:
             - name: 1. Clone the Code
+            env:
+              GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
               run: |
                 git init
-                git remote add origin https://github.com/${{ github.repository }}
+                git remote add origin https://github.com/${{ github.repository }}.git
                 git fetch --depth 1 origin ${{ github.ref }}
                 git checkout FETCH_HEAD
 
